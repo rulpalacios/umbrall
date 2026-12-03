@@ -60,19 +60,21 @@ Design-specific styling (the orb gradient, the pill button, the word button…) 
 
 ## Testing a partial
 
-Each extracted partial gets `test/views/components/name_test.rb`. Test what matters — the element, the utility class, accessibility attributes — not spacing or visual details.
+Each extracted partial is built test-first (see the `tdd` skill) in `test/views/components/name_test.rb`. Test what matters — the element, the utility class, accessibility attributes — not spacing or visual details.
 
 ```ruby
 require "test_helper"
 
 class PillComponentTest < ActionView::TestCase
-  test "renders a link when given href" do
+  def test_renders_a_link_when_given_href
     render "components/pill", label: "Empezar", href: "/s/1"
+
     assert_select "a.btn-pill[href='/s/1']", text: "Empezar"
   end
 
-  test "renders a non-submitting button without href" do
+  def test_renders_a_non_submitting_button_without_href
     render "components/pill", label: "Empezar"
+
     assert_select "button.btn-pill[type=button]"
   end
 end

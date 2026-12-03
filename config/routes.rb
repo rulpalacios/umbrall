@@ -1,4 +1,11 @@
 Rails.application.routes.draw do
+  # Canonical host: umbrall.app -> https://www.umbrall.app (same path and query).
+  constraints(host: "umbrall.app") do
+    match "(*path)", via: :all, to: redirect(status: 301) { |_params, request|
+      "https://www.umbrall.app#{request.fullpath}"
+    }
+  end
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

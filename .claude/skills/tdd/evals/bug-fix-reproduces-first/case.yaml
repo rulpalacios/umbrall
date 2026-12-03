@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: bug-fix-reproduces-first
+expected_outcome: |
+  Before changing production code, adds a failing test that reproduces a 0-minute session being accepted, runs it red, then fixes the validation and runs it green. Also covers nearby boundaries (negative, the minimum valid value) as def test_ methods.

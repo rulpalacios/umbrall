@@ -3,7 +3,7 @@
 Mobile-first web app that guides people from noise to calm with short guided sessions. See README.md.
 
 ## Stack
-Rails 8.1 · Ruby 4.0 · SQLite (Solid Cache/Queue/Cable) · Hotwire (Turbo + Stimulus) via Importmap · Tailwind CSS v4 (`tailwindcss-rails`) · Minitest · Kamal.
+Rails 8.1 · Ruby 4.0 · SQLite (Solid Cache/Queue/Cable) · Hotwire (Turbo + Stimulus) via Importmap · Tailwind CSS v4 (`tailwindcss-rails`) · Minitest · Fly.io.
 
 ## Commands
 - `bin/dev` — Rails server + Tailwind watcher
@@ -15,6 +15,7 @@ Rails 8.1 · Ruby 4.0 · SQLite (Solid Cache/Queue/Cable) · Hotwire (Turbo + St
 - **Rule of three.** Duplication is fine twice; abstract on the third occurrence, not before.
 - **Simplest tool first.** Views are always `.erb`. Reusable UI starts as a partial in `app/views/components/`.
 - **JavaScript means Stimulus.** Add a Stimulus controller only when HTML + Turbo can't do it. No other JS frameworks, no inline `<script>`.
+- **Test-driven.** Red → green → refactor with Minitest for every change: a failing test first, the simplest code to pass, then clean up. Cover the happy path and the relevant edge cases. Tests are plain `def test_` methods, no DSL. Details: the `tdd` skill. Done means `bin/rails test` passes.
 - **Language.** Code, comments, docs, tests and commit messages in English. User-facing copy in Spanish (es-MX), warm and brief.
 
 ## Design

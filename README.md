@@ -46,7 +46,7 @@ El flujo principal tiene cuatro pasos:
 - **SQLite** con Solid Cache, Solid Queue y Solid Cable
 - **Hotwire** (Turbo y Stimulus) con Importmap y Propshaft
 - **Minitest**, Capybara y Selenium para pruebas
-- **Kamal** y Thruster para el despliegue (con Docker)
+- **Fly.io** y Thruster para el despliegue (con Docker)
 - RuboCop (omakase), Brakeman y bundler-audit para calidad y seguridad
 
 ## Desarrollo
@@ -69,8 +69,38 @@ bin/ci                   # todo lo anterior
 
 ## Despliegue
 
-Se despliega con [Kamal](https://kamal-deploy.org). La configuración está en `config/deploy.yml` y los secretos en `.kamal/secrets`.
+Se despliega en [Fly.io](https://fly.io) con el `Dockerfile` del repo. La configuración está en `fly.toml`: una máquina, SQLite en un volumen montado en `/rails/storage` y Solid Queue dentro de Puma.
+
+### Primera vez
 
 ```bash
-bin/kamal deploy
+fly apps create umbrall
+fly volumes create umbrall_data --region dfw --size 1
+fly secrets set RAILS_MASTER_KEY=$(cat config/master.key)
+fly deploy
 ```
+
+### Después
+
+```bash
+fly deploy
+```
+
+### Dominios
+
+El dominio canónico es `https://www.umbrall.app`. Rails redirige `umbrall.app` a `www` (`config/routes.rb`).
+
+```bash
+fly ips allocate-v4 --shared   # si la app aún no tiene IPv4
+fly ips allocate-v6
+fly certs add umbrall.app
+fly certs add www.umbrall.app
+```
+
+Registros en el proveedor de DNS (los valores exactos los muestra `fly certs add`):
+
+| Tipo | Nombre | Valor |
+|---|---|---|
+| A | `@` | IPv4 de la app |
+| AAAA | `@` | IPv6 de la app |
+| CNAME | `www` | `umbrall.fly.dev` |

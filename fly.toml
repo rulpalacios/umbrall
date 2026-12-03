@@ -1,0 +1,41 @@
+# Fly.io configuration — https://fly.io/docs/reference/configuration/
+# Custom domains are not configured here: see "Custom domains" in README.md.
+
+app = "umbrall"
+primary_region = "dfw"
+console_command = "/rails/bin/rails console"
+
+[build]
+  # Uses the Dockerfile at the repo root.
+
+[env]
+  # Thruster listens on 8080 (port 80 needs root) and proxies to Puma on 3000.
+  HTTP_PORT = "8080"
+  # Run Solid Queue inside Puma: one machine, one process.
+  SOLID_QUEUE_IN_PUMA = "true"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "30s"
+    method = "GET"
+    path = "/up"
+    timeout = "5s"
+
+# SQLite databases (primary, cache, queue, cable) and Active Storage files.
+# Fly chowns the mount to the Dockerfile user (1000:1000).
+[[mounts]]
+  source = "umbrall_data"
+  destination = "/rails/storage"
+
+[[vm]]
+  memory = "1gb"
+  cpu_kind = "shared"
+  cpus = 1
