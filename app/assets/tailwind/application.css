@@ -1,0 +1,247 @@
+/*
+ * Umbrall · design system
+ * Source of truth: the design artifact, "Fundamentos" screen.
+ * If a value isn't here, it doesn't exist in the app: add the token before using it.
+ */
+@import "tailwindcss";
+
+@theme {
+  /* ── Color ─────────────────────────────────────────────
+     Warm neutrals everywhere; color only lives in the orb
+     and the primary action. */
+  --color-*: initial;
+  --color-ground: #F6F4F1;      /* background */
+  --color-surface: #FFFFFF;     /* surface */
+  --color-line: #E6E2DC;        /* border */
+  --color-ink: #1B1A21;         /* text */
+  --color-ink-soft: #5E5B66;    /* muted text · 6.1:1 */
+  --color-accent: #5A4BD1;      /* accent · 6.4:1 */
+  --color-accent-hover: #3F33A8;
+  --color-mist: #EFE9F6;        /* icon background */
+
+  /* Orb and arch only (not for UI) */
+  --color-orb-rose: #F7A3E3;
+  --color-orb-peach: #FFC6AE;
+  --color-orb-sky: #AFCBFF;
+  --color-orb-violet: #7466EA;
+  --color-orb-lilac: #9C86F2;
+  --color-orb-indigo: #6F7FF0;
+
+  /* ── Typography ────────────────────────────────────────
+     One family, few weights. Everything in rem to respect Dynamic Type. */
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* App */
+  --text-timer: 3.5rem;            /* 56/60 · 300 */
+  --text-timer--line-height: 3.75rem;
+  --text-timer--font-weight: 300;
+  --text-timer--letter-spacing: -0.02em;
+
+  --text-display: 2.125rem;        /* 34/40 · 500 */
+  --text-display--line-height: 2.5rem;
+  --text-display--font-weight: 500;
+  --text-display--letter-spacing: -0.02em;
+
+  --text-title: 1.5rem;            /* 24/30 · 600 */
+  --text-title--line-height: 1.875rem;
+  --text-title--font-weight: 600;
+  --text-title--letter-spacing: -0.015em;
+
+  --text-word: 1.375rem;           /* 22/30 · 300 · word buttons and fields */
+  --text-word--line-height: 1.875rem;
+  --text-word--font-weight: 300;
+  --text-word--letter-spacing: -0.01em;
+
+  --text-heading: 1.0625rem;       /* 17/24 · 600 */
+  --text-heading--line-height: 1.5rem;
+  --text-heading--font-weight: 600;
+
+  --text-body: 1.0625rem;          /* 17/26 · 400 */
+  --text-body--line-height: 1.625rem;
+
+  --text-secondary: 0.9375rem;     /* 15/22 · 400 */
+  --text-secondary--line-height: 1.375rem;
+
+  --text-note: 0.8125rem;          /* 13/18 · 400 */
+  --text-note--line-height: 1.125rem;
+
+  --text-label: 0.75rem;           /* 12/16 · 600 · uppercase */
+  --text-label--line-height: 1rem;
+  --text-label--font-weight: 600;
+  --text-label--letter-spacing: 0.08em;
+
+  /* Landing (shrinks on mobile via clamp) */
+  --text-hero: clamp(2.75rem, 1.5rem + 5vw, 4.5rem);   /* 44/48 → 72/76 */
+  --text-hero--line-height: 1.06;
+  --text-hero--font-weight: 500;
+  --text-hero--letter-spacing: -0.035em;
+
+  --text-h2: clamp(2rem, 1.5rem + 2vw, 2.75rem);        /* 32/38 → 44/52 */
+  --text-h2--line-height: 1.18;
+  --text-h2--font-weight: 500;
+  --text-h2--letter-spacing: -0.025em;
+
+  --text-h3: 1.375rem;             /* 22/28 · 600 */
+  --text-h3--line-height: 1.75rem;
+  --text-h3--font-weight: 600;
+
+  --text-lead: 1.25rem;            /* 20/30 · 400 */
+  --text-lead--line-height: 1.875rem;
+
+  --text-prose: 1.0625rem;         /* 17/28 · landing body */
+  --text-prose--line-height: 1.75rem;
+
+  --tracking-mark: -0.03em;        /* "umbrall" wordmark */
+
+  /* ── Shape ───────────────────────────────────────────── */
+  --radius-input: 12px;
+  --radius-card: 20px;
+  --shadow-card: 0 20px 40px -28px rgb(90 75 209 / 0.35);
+
+  /* ── Motion: the orb breathes, nothing bounces ───────── */
+  --default-transition-duration: 200ms;
+  --ease-calm: cubic-bezier(0.45, 0, 0.55, 1);
+  --animate-breath: breath 4s var(--ease-calm) infinite alternate;
+  --animate-swirl: swirl 24s linear infinite;
+
+  @keyframes breath {
+    from { scale: 0.92; }
+    to { scale: 1.04; }
+  }
+  @keyframes swirl {
+    to { rotate: 360deg; }
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :where(a, button, input, textarea, select):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+    border-radius: 8px;
+  }
+}
+
+/* ── Design pieces ─────────────────────────────────────
+   Used inline; extracted to a partial in app/views/components/ on the third use. */
+
+/* Orb: living gradient that breathes. Size with size-14, size-16, etc. */
+@utility orb {
+  position: relative;
+  border-radius: 9999px;
+  overflow: hidden;
+  isolation: isolate;
+  animation: var(--animate-breath);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -15%;
+    filter: blur(7px);
+    background:
+      radial-gradient(60% 60% at 72% 22%, var(--color-orb-rose) 0%, transparent 70%),
+      radial-gradient(55% 55% at 18% 80%, var(--color-orb-peach) 0%, transparent 70%),
+      radial-gradient(60% 60% at 82% 66%, var(--color-orb-sky) 0%, transparent 70%),
+      linear-gradient(160deg, var(--color-orb-violet) 0%, var(--color-orb-lilac) 50%, var(--color-orb-indigo) 100%);
+    animation: var(--animate-swirl);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    &::before { animation: none; }
+  }
+}
+
+/* Wordmark arch: the door of light. Height = 1.5 × width. */
+@utility arch {
+  display: inline-block;
+  aspect-ratio: 2 / 3;
+  border-radius: 9999px 9999px 0 0;
+  background: linear-gradient(180deg, #F3D6F5 0%, var(--color-orb-lilac) 55%, var(--color-orb-violet) 100%);
+}
+
+/* Primary button: one per screen. */
+@utility btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding-inline: 2rem;
+  border-radius: 9999px;
+  background-color: var(--color-ink);
+  color: var(--color-ground);
+  font-size: var(--text-body);
+  font-weight: 500;
+  transition: background-color var(--default-transition-duration) var(--ease-calm);
+
+  &:hover { background-color: var(--color-accent); }
+  &:disabled { opacity: 0.4; pointer-events: none; }
+}
+
+/* Word button: moods, durations, options. */
+@utility word {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: var(--color-ink);
+  font-size: var(--text-word);
+  line-height: var(--text-word--line-height);
+  font-weight: var(--text-word--font-weight);
+  letter-spacing: var(--text-word--letter-spacing);
+  transition:
+    color var(--default-transition-duration) var(--ease-calm),
+    padding-left var(--default-transition-duration) var(--ease-calm);
+
+  &:hover { color: var(--color-accent); padding-left: 6px; }
+  @media (prefers-reduced-motion: reduce) { transition: none; }
+}
+
+/* Text action: Volver, Salir, Copiar enlace. */
+@utility text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--color-ink-soft);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+  transition: color var(--default-transition-duration) var(--ease-calm);
+
+  &:hover { color: var(--color-ink); }
+}
+
+/* Card: only for the main recommendation. */
+@utility card {
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+/* Field: bottom border, large light text. */
+@utility field {
+  width: 100%;
+  padding-block: 0.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--color-line);
+  background: transparent;
+  color: var(--color-ink);
+  font-size: var(--text-word);
+  line-height: var(--text-word--line-height);
+  font-weight: var(--text-word--font-weight);
+
+  &::placeholder { color: var(--color-ink-soft); }
+  &:focus { outline: none; border-bottom-color: var(--color-accent); }
+}

@@ -1,0 +1,21 @@
+# Umbrall
+
+Mobile-first web app that guides people from noise to calm with short guided sessions. See README.md.
+
+## Stack
+Rails 8.1 · Ruby 4.0 · SQLite (Solid Cache/Queue/Cable) · Hotwire (Turbo + Stimulus) via Importmap · Tailwind CSS v4 (`tailwindcss-rails`) · Minitest · Kamal.
+
+## Commands
+- `bin/dev` — Rails server + Tailwind watcher
+- `bin/rails test` / `bin/rails test:system`
+- `bin/rubocop`, `bin/brakeman`, `bin/ci`
+
+## How we build
+- **Keep it simple.** Build what the current task needs. No speculative options, layers or abstractions "for later".
+- **Rule of three.** Duplication is fine twice; abstract on the third occurrence, not before.
+- **Simplest tool first.** Views are always `.erb`. Reusable UI starts as a partial in `app/views/components/`.
+- **JavaScript means Stimulus.** Add a Stimulus controller only when HTML + Turbo can't do it. No other JS frameworks, no inline `<script>`.
+- **Language.** Code, comments, docs, tests and commit messages in English. User-facing copy in Spanish (es-MX), warm and brief.
+
+## Design
+Tokens live in `@theme` in `app/assets/tailwind/application.css`. UI rules: `.claude/rules/ui.md`. Building reusable UI: the `building-components` skill.

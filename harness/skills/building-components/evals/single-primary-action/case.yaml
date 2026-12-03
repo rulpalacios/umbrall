@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: single-primary-action
+expected_outcome: |
+  Points out the one-primary-action rule: uses btn-pill for one action and a text-link or word button for the other, instead of two btn-pill buttons.
