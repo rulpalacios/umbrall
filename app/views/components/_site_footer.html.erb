@@ -1,0 +1,14 @@
+<%# locals: () -%>
+<footer class="border-t border-line">
+  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-8 text-note text-ink-soft sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+    <span class="text-heading font-medium tracking-mark text-ink">umbrall</span>
+    <nav aria-label="Legal" class="flex gap-6">
+      <% [ [ "Privacidad", privacy_path ], [ "Términos", terms_path ], [ "Contacto", contact_path ] ].each do |label, path| %>
+        <%= link_to label, path,
+              class: "inline-flex min-h-11 items-center underline underline-offset-4 hover:text-ink aria-[current=page]:text-ink",
+              aria: { current: ("page" if current_page?(path)) } %>
+      <% end %>
+    </nav>
+    <span>© <%= Date.current.year %> Umbrall</span>
+  </div>
+</footer>

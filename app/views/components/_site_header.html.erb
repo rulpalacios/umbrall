@@ -1,0 +1,6 @@
+<%# locals: (**options) -%>
+<%= tag.header class: class_names("mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-7", options.delete(:class)), **options do %>
+  <%= link_to root_path, class: "inline-flex min-h-11 items-end gap-2.5 text-title font-medium leading-6 tracking-mark text-ink" do %>
+    <span aria-hidden="true" class="arch w-4.25"></span>umbrall
+  <% end %>
+<% end %>

@@ -1,0 +1,42 @@
+<% content_for :title, "Términos de uso · Umbrall" %>
+
+<%= render "components/site_header" %>
+
+<%= render layout: "components/text_page", locals: {
+      title: "Términos de uso",
+      lead: "Última actualización: 3 de diciembre de 2026. Al usar Umbrall aceptas estos términos."
+    } do %>
+  <%= render layout: "components/legal_section", locals: { title: "Qué es Umbrall" } do %>
+    <p>Umbrall ofrece meditaciones guiadas cortas para cruzar del ruido a la calma en unos minutos. Hoy es una versión beta: puede cambiar, fallar a veces o dejar de estar disponible mientras la mejoramos.</p>
+  <% end %>
+
+  <%= render layout: "components/legal_section", locals: { title: "No sustituye atención profesional" } do %>
+    <p>Umbrall no es un servicio médico ni psicológico, y sus contenidos no son un diagnóstico ni un tratamiento. Si te sientes en crisis o piensas en hacerte daño, busca ayuda de inmediato: en México puedes llamar a la Línea de la Vida al <a href="tel:8009112000" class="whitespace-nowrap underline underline-offset-4">800 911 2000</a>, o al <a href="tel:911" class="underline underline-offset-4">911</a> en una emergencia.</p>
+  <% end %>
+
+  <%= render layout: "components/legal_section", locals: { title: "Úsala con seguridad" } do %>
+    <p>Nunca cierres los ojos ni sigas una meditación que te pida atención completa mientras manejas o haces algo que requiera estar alerta. Las sesiones para el tráfico están pensadas para cuando estás detenido o vas de pasajero.</p>
+  <% end %>
+
+  <%= render layout: "components/legal_section", locals: { title: "Tu cuenta" } do %>
+    <p>Entras con Apple o Google. Eres responsable del uso de tu cuenta, y puedes pedir que la eliminemos en cualquier momento escribiendo a <%= mail_to contact_email, class: "break-all underline underline-offset-4" %>.</p>
+  <% end %>
+
+  <%= render layout: "components/legal_section", locals: { title: "El contenido" } do %>
+    <p>Las meditaciones, voces, textos y diseño de Umbrall son de Umbrall o de sus autores. Puedes usarlos para tu práctica personal, pero no copiarlos, redistribuirlos ni venderlos.</p>
+  <% end %>
+
+  <%= render layout: "components/legal_section", locals: { title: "Precio" } do %>
+    <p>Umbrall es gratuito. Si esto cambia, te avisaremos antes.</p>
+  <% end %>
+
+  <%= render layout: "components/legal_section", locals: { title: "Responsabilidad" } do %>
+    <p>Ofrecemos Umbrall tal como está. En la medida que permita la ley, no somos responsables por daños derivados de su uso o de que no esté disponible.</p>
+  <% end %>
+
+  <%= render layout: "components/legal_section", locals: { title: "Ley aplicable" } do %>
+    <p>Estos términos se rigen por las leyes de México. Si cambian, lo diremos dentro de la app.</p>
+  <% end %>
+<% end %>
+
+<%= render "components/site_footer" %>

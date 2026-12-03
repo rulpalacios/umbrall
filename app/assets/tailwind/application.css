@@ -15,6 +15,7 @@
   --color-line: #E6E2DC;        /* border */
   --color-ink: #1B1A21;         /* text */
   --color-ink-soft: #5E5B66;    /* muted text · 6.1:1 */
+  --color-ink-mid: #3D3A47;     /* body copy on landing and legal pages */
   --color-accent: #5A4BD1;      /* accent · 6.4:1 */
   --color-accent-hover: #3F33A8;
   --color-mist: #EFE9F6;        /* icon background */
@@ -88,6 +89,11 @@
   --text-lead: 1.25rem;            /* 20/30 · 400 */
   --text-lead--line-height: 1.875rem;
 
+  --text-step: clamp(1.625rem, 1.25rem + 1.6vw, 2.25rem);   /* 26 → 36 · 300 · landing steps */
+  --text-step--line-height: 1.2;
+  --text-step--font-weight: 300;
+  --text-step--letter-spacing: -0.02em;
+
   --text-prose: 1.0625rem;         /* 17/28 · landing body */
   --text-prose--line-height: 1.75rem;
 
@@ -96,13 +102,19 @@
   /* ── Shape ───────────────────────────────────────────── */
   --radius-input: 12px;
   --radius-card: 20px;
+  --radius-device: 3rem;          /* phone mockup frame */
+  --radius-device-screen: 2.5rem;
   --shadow-card: 0 20px 40px -28px rgb(90 75 209 / 0.35);
+  --shadow-device: 0 50px 100px -40px rgb(90 75 209 / 0.35);
 
   /* ── Motion: the orb breathes, nothing bounces ───────── */
   --default-transition-duration: 200ms;
   --ease-calm: cubic-bezier(0.45, 0, 0.55, 1);
   --animate-breath: breath 4s var(--ease-calm) infinite alternate;
   --animate-swirl: swirl 24s linear infinite;
+  --animate-drift-a: drift-a 16s ease-in-out infinite;
+  --animate-drift-b: drift-b 20s ease-in-out infinite;
+  --animate-drift-c: drift-c 18s ease-in-out infinite;
 
   @keyframes breath {
     from { scale: 0.92; }
@@ -110,6 +122,18 @@
   }
   @keyframes swirl {
     to { rotate: 360deg; }
+  }
+  @keyframes drift-a {
+    0%, 100% { translate: -8% -6%; }
+    50% { translate: 10% 8%; }
+  }
+  @keyframes drift-b {
+    0%, 100% { translate: 8% 6%; }
+    50% { translate: -12% -8%; }
+  }
+  @keyframes drift-c {
+    0%, 100% { translate: 0 8%; }
+    50% { translate: 8% -10%; }
   }
 }
 

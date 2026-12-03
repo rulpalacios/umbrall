@@ -7,6 +7,10 @@
           {
             "type": "command",
             "command": "ruby \"$CLAUDE_PROJECT_DIR/.claude/hooks/check_ui.rb\""
+          },
+          {
+            "type": "command",
+            "command": "ruby \"$CLAUDE_PROJECT_DIR/.claude/hooks/check_controllers.rb\""
           }
         ]
       }

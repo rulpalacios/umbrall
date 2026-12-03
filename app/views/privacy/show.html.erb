@@ -1,0 +1,41 @@
+<% content_for :title, "Aviso de privacidad · Umbrall" %>
+
+<%= render "components/site_header" %>
+
+<%= render layout: "components/text_page", locals: {
+      title: "Aviso de privacidad",
+      lead: "Última actualización: 3 de diciembre de 2026. Lo escribimos en palabras simples: qué guardamos, para qué y cómo decides sobre tus datos."
+    } do %>
+  <%= render layout: "components/legal_section", locals: { title: "Qué datos guardamos" } do %>
+    <ul class="flex list-disc flex-col gap-1.5 pl-5">
+      <li><strong class="font-medium">Para tu cuenta:</strong> nombre y correo que nos comparte Apple o Google cuando entras. No vemos ni guardamos tu contraseña.</li>
+      <li><strong class="font-medium">Cómo llegas y cómo te vas:</strong> el estado de ánimo que eliges antes de una sesión y tu respuesta al terminar.</li>
+      <li><strong class="font-medium">Uso de la app:</strong> qué sesiones escuchas, cuánto duran y cuándo.</li>
+      <li><strong class="font-medium">Datos técnicos:</strong> tipo de navegador y dispositivo, para que todo funcione bien.</li>
+    </ul>
+  <% end %>
+
+  <%= render layout: "components/legal_section", locals: { title: "Para qué los usamos" } do %>
+    <ul class="flex list-disc flex-col gap-1.5 pl-5">
+      <li>Darte acceso a tu cuenta.</li>
+      <li>Recomendarte la sesión que mejor encaja con cómo llegas.</li>
+      <li>Mejorar las meditaciones durante la beta.</li>
+      <li>Responderte si nos escribes.</li>
+    </ul>
+    <p>No vendemos tus datos ni los usamos para publicidad.</p>
+  <% end %>
+
+  <%= render layout: "components/legal_section", locals: { title: "Sobre cómo te sientes" } do %>
+    <p>Tu estado de ánimo puede considerarse un dato sensible. Por eso solo lo guardamos si nos das tu consentimiento expreso al crear tu cuenta, y puedes retirarlo cuando quieras sin perder el acceso a las sesiones.</p>
+  <% end %>
+
+  <%= render layout: "components/legal_section", locals: { title: "Con quién los compartimos" } do %>
+    <p>Solo con los proveedores que hacen funcionar el servicio: nuestro proveedor de hosting, y Apple y Google para el inicio de sesión. Cada uno trata tus datos únicamente para prestarnos ese servicio.</p>
+  <% end %>
+
+  <%= render layout: "components/legal_section", locals: { title: "Cambios a este aviso" } do %>
+    <p>Si cambiamos algo importante, te lo diremos dentro de la app antes de que aplique.</p>
+  <% end %>
+<% end %>
+
+<%= render "components/site_footer" %>

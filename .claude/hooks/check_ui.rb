@@ -31,7 +31,7 @@ CHECKS = {
     "inline <script>: use a Stimulus controller"
 }.freeze
 
-File.foreach(path).with_index(1) do |line, n|
+File.foreach(path, encoding: "UTF-8").with_index(1) do |line, n|
   CHECKS.each { |re, msg| problems << "  line #{n}: #{msg}" if line.match?(re) }
 end
 exit 0 if problems.empty?

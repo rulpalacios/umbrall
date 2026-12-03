@@ -1,0 +1,21 @@
+<% content_for :title, "Contacto · Umbrall" %>
+
+<%= render "components/site_header" %>
+
+<%= render layout: "components/text_page", locals: {
+      title: "Hablemos",
+      lead: "Umbrall está en beta y lo estamos construyendo contigo. Si algo no funciona, si una meditación te ayudó o si tienes una idea, queremos saberlo."
+    } do %>
+  <div class="flex flex-col gap-7">
+    <%= mail_to contact_email, "Escríbenos", class: "btn-pill self-start" %>
+
+    <div class="flex flex-col gap-1.5">
+      <span class="text-secondary text-ink-soft">Correo</span>
+      <span class="text-lead font-light break-all"><%= contact_email %></span>
+    </div>
+
+    <p class="text-secondary text-ink-soft">Respondemos a la brevedad. Si estás pasando por un momento difícil, no esperes nuestra respuesta: llama a la Línea de la Vida al <a href="tel:8009112000" class="whitespace-nowrap underline underline-offset-4">800 911 2000</a>.</p>
+  </div>
+<% end %>
+
+<%= render "components/site_footer" %>
