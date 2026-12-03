@@ -16,6 +16,12 @@ gem "turbo-rails"
 gem "stimulus-rails"
 # Tailwind CSS v4 [https://github.com/rails/tailwindcss-rails]
 gem "tailwindcss-rails", "~> 4.0"
+
+# Sign in with Apple and Google [https://github.com/omniauth/omniauth]
+gem "omniauth", "~> 2.1"
+gem "omniauth-rails_csrf_protection"
+gem "omniauth-google-oauth2"
+gem "omniauth-apple"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 

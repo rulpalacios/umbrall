@@ -24,9 +24,16 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select "#como-funciona ol > li", 3
   end
 
-  def test_has_no_sign_in_link_yet
+  def test_header_links_to_sign_in
     get root_path
 
-    assert_select "a", text: "Entrar", count: 0
+    assert_select "header a[href=?]", new_session_path, text: "Entrar"
+  end
+
+  def test_hero_has_a_single_primary_action_to_start
+    get root_path
+
+    assert_select "a.btn-pill", count: 1
+    assert_select "a.btn-pill[href=?]", new_session_path, text: "Empezar ahora"
   end
 end

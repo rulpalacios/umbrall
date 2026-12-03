@@ -1,0 +1,21 @@
+<%# locals: (mood:) -%>
+<div class="flex flex-col gap-9">
+  <%= link_to "Volver", now_path, class: "text-link -mt-3 self-start" %>
+
+  <div class="flex flex-col gap-2.5">
+    <p class="text-body text-ink-soft"><%= mood.acknowledgement %></p>
+    <h1 class="text-prompt">¿Cuánto tiempo quieres regalarte?</h1>
+  </div>
+
+  <ul role="list" class="flex flex-col">
+    <% Duration.all.each do |duration| %>
+      <li>
+        <%= link_to now_path(animo: mood.key, minutos: duration.minutes),
+              class: "flex min-h-16 items-baseline gap-3 py-3 text-ink transition-colors hover:text-accent" do %>
+          <span class="text-figure tabular-nums"><%= duration.minutes %> min</span>
+          <span class="text-secondary text-ink-soft"><%= duration.label %></span>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+</div>

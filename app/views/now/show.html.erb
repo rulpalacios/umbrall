@@ -1,0 +1,11 @@
+<% content_for :title, "Ahora · Umbrall" %>
+
+<main class="mx-auto flex w-full max-w-md flex-1 flex-col px-8 pt-16 pb-10 sm:pt-24">
+  <% if @recommendation %>
+    <%= render "now/options", mood: @mood, duration: @duration, recommendation: @recommendation %>
+  <% elsif @mood %>
+    <%= render "now/time", mood: @mood %>
+  <% else %>
+    <%= render "now/mood" %>
+  <% end %>
+</main>

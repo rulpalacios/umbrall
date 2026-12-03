@@ -1,0 +1,9 @@
+raul_google:
+  user: raul
+  provider: google_oauth2
+  uid: "google-raul"
+
+brenda_apple:
+  user: brenda
+  provider: apple
+  uid: "apple-brenda"

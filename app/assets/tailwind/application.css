@@ -53,6 +53,15 @@
   --text-word--font-weight: 300;
   --text-word--letter-spacing: -0.01em;
 
+  --text-prompt: 1.875rem;         /* 30/38 · 400 · question on each app step */
+  --text-prompt--line-height: 2.375rem;
+  --text-prompt--letter-spacing: -0.02em;
+
+  --text-figure: 1.75rem;          /* 28/36 · 300 · minutes */
+  --text-figure--line-height: 2.25rem;
+  --text-figure--font-weight: 300;
+  --text-figure--letter-spacing: -0.02em;
+
   --text-heading: 1.0625rem;       /* 17/24 · 600 */
   --text-heading--line-height: 1.5rem;
   --text-heading--font-weight: 600;

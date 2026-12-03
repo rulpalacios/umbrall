@@ -1,0 +1,29 @@
+<%# locals: (mood:, duration:, recommendation:) -%>
+<div class="flex flex-col gap-7">
+  <%= link_to "Volver", now_path(animo: mood.key), class: "text-link -mt-3 self-start" %>
+
+  <div class="flex flex-col gap-2.5">
+    <p class="text-body text-ink-soft"><%= duration.minutes %> minutos para ti.</p>
+    <h1 class="text-prompt">Esto podría acompañarte</h1>
+  </div>
+
+  <div class="card">
+    <div aria-hidden="true" class="orb size-16 shrink-0"></div>
+    <div class="flex min-w-0 flex-col gap-1">
+      <p class="text-lead font-medium"><%= recommendation.main.title %></p>
+      <p class="text-secondary text-ink-soft"><%= recommendation.main.description %></p>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-1">
+    <p class="mb-1 text-secondary text-ink-soft">O si prefieres</p>
+    <ul role="list" class="flex flex-col">
+      <% recommendation.alternatives.each do |practice| %>
+        <li class="flex min-h-15 flex-col justify-center">
+          <span class="text-body"><%= practice.title %></span>
+          <span class="text-note text-ink-soft"><%= practice.description %></span>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</div>

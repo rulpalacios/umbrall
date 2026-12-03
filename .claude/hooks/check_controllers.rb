@@ -23,7 +23,7 @@ if path.match?(%r{/app/controllers/(?!concerns/).*_controller\.rb\z}) && !path.e
 elsif path.end_with?("/config/routes.rb")
   File.foreach(path, encoding: "UTF-8").with_index(1) do |line, n|
     next unless line.match?(/^\s*(get|post|patch|put|delete|match)\s/)
-    next if line.match?(%r{rails/health|rails/pwa|redirect\(})
+    next if line.match?(%r{rails/health|rails/pwa|redirect\(|"auth/:provider/callback"})
     problems << "  line #{n}: ad-hoc route: use `resources`/`resource` with `only:`"
   end
 else

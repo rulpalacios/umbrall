@@ -20,7 +20,7 @@ paths:
 
 **One controller per resource**, including static pages: each page is a singular resource with `show`.
 
-**Routes use `resources` / `resource` with `only:`**, never `get "path", to: "controller#action"` for app actions (exceptions: health check, PWA files, redirects). Keep user-facing paths in Spanish with `path:` and helpers in English:
+**Routes use `resources` / `resource` with `only:`**, never `get "path", to: "controller#action"` for app actions (exceptions: health check, PWA files, redirects, and the OAuth callback `auth/:provider/callback`, whose path the provider dictates; it still routes to a standard action, `sessions#create`). Keep user-facing paths in Spanish with `path:` and helpers in English:
 
 ```ruby
 root "home#show"

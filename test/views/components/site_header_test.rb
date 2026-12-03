@@ -7,6 +7,12 @@ class SiteHeaderComponentTest < ActionView::TestCase
     assert_select "header a[href='/']", text: "umbrall"
   end
 
+  def test_links_to_sign_in
+    render "components/site_header"
+
+    assert_select "header a[href='/sesion/nueva']", text: "Entrar"
+  end
+
   def test_hides_the_decorative_arch_from_screen_readers
     render "components/site_header"
 

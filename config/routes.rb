@@ -20,4 +20,9 @@ Rails.application.routes.draw do
   resource :privacy, only: :show, path: "privacidad", controller: "privacy"
   resource :terms, only: :show, path: "terminos", controller: "terms"
   resource :contact, only: :show, path: "contacto", controller: "contact"
+
+  resource :session, only: :new, path: "sesion", path_names: { new: "nueva" }
+  match "auth/:provider/callback", to: "sessions#create", via: :get, constraints: { provider: /apple|google_oauth2/ }
+
+  resource :now, only: :show, path: "ahora", controller: "now"
 end

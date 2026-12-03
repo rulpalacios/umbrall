@@ -1,0 +1,19 @@
+<%# locals: () -%>
+<div class="flex flex-col gap-9">
+  <div class="flex flex-col gap-5">
+    <div aria-hidden="true" class="orb size-14"></div>
+    <div class="flex flex-col gap-2.5">
+      <h1 class="text-prompt">Estás aquí.<br>Eso ya es suficiente.</h1>
+      <p class="text-body text-ink-soft">¿Qué se parece más a lo que traes ahora? No tiene que ser exacto.</p>
+    </div>
+  </div>
+
+  <ul role="list" class="flex flex-col">
+    <% Mood.all.each do |mood| %>
+      <li>
+        <%= link_to mood.label, now_path(animo: mood.key),
+              class: class_names("word", "mt-2 italic text-ink-soft!" => mood.uncertain?) %>
+      </li>
+    <% end %>
+  </ul>
+</div>
