@@ -36,4 +36,12 @@ class SiteNavigationTest < ActionDispatch::IntegrationTest
 
     assert_response :not_found
   end
+
+  def test_every_page_opts_in_to_view_transitions
+    [ root_path, privacy_path, terms_path, contact_path ].each do |path|
+      get path
+
+      assert_select "meta[name=view-transition][content=same-origin]"
+    end
+  end
 end
