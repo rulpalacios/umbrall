@@ -24,17 +24,52 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select "#como-funciona ol > li", 3
   end
 
-  def test_header_links_to_sign_in
+  def test_header_signs_in_with_google_directly
     get root_path
 
-    assert_select "header a[href=?]", new_session_path, text: "Entrar"
+    assert_select "header form[action='/auth/google_oauth2'][method=post] button", text: "Entrar"
   end
 
-  def test_hero_has_a_single_primary_action_to_start
+  def test_hero_signs_in_with_google_as_the_single_primary_action
     get root_path
 
-    assert_select "a.btn-pill", count: 1
-    assert_select "a.btn-pill[href=?]", new_session_path, text: "Empezar ahora"
+    assert_select ".btn-pill", count: 1
+    assert_select "form[action='/auth/google_oauth2'][method=post] button.btn-pill", text: /Continuar con Google/
+  end
+
+  def test_sign_in_buttons_skip_turbo_so_the_browser_goes_to_google
+    get root_path
+
+    assert_select "form[action='/auth/google_oauth2'][data-turbo=false]", 2
+  end
+
+  def test_hero_says_signing_in_accepts_terms_and_privacy
+    get root_path
+
+    assert_select "a[href=?]", terms_path, text: "Términos"
+    assert_select "a[href=?]", privacy_path, text: "Aviso de privacidad"
+  end
+
+  def test_signed_in_people_go_straight_to_now
+    sign_in_as users(:raul)
+
+    get root_path
+
+    assert_select "header a[href=?]", now_path, text: "Ahora"
+    assert_select "a.btn-pill[href=?]", now_path, text: "Empezar ahora"
+    assert_select "form[action='/auth/google_oauth2']", count: 0
+  end
+
+  def test_explains_a_failed_sign_in
+    get root_path(error: "access_denied")
+
+    assert_select "[role=alert]", text: /No pudimos/
+  end
+
+  def test_shows_no_error_by_default
+    get root_path
+
+    assert_select "[role=alert]", count: 0
   end
 
   def test_paints_the_browser_bars_with_the_hero_color

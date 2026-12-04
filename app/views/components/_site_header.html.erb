@@ -1,7 +1,12 @@
-<%# locals: (**options) -%>
+<%# locals: (signed_in: false, **options) -%>
 <%= tag.header class: class_names("mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-7", options.delete(:class)), **options do %>
   <%= link_to root_path, class: "inline-flex min-h-11 items-end gap-2.5 text-title font-medium leading-6 tracking-mark text-ink" do %>
     <span aria-hidden="true" class="arch w-4.25"></span>umbrall
   <% end %>
-  <%= link_to "Entrar", new_session_path, class: "inline-flex min-h-11 items-center text-secondary text-ink" %>
+  <% if signed_in %>
+    <%= link_to "Ahora", now_path, class: "inline-flex min-h-11 items-end text-secondary text-ink" %>
+  <% else %>
+    <%= button_to "Entrar", "/auth/google_oauth2", form: { data: { turbo: false } }, form_class: "contents",
+          class: "inline-flex min-h-11 items-end text-secondary text-ink" %>
+  <% end %>
 <% end %>

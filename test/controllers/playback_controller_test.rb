@@ -4,7 +4,7 @@ class PlaybackControllerTest < ActionDispatch::IntegrationTest
   def test_requires_sign_in
     get playback_path(animo: "cansado", minutos: 5)
 
-    assert_redirected_to new_session_path
+    assert_redirected_to root_path
   end
 
   def test_uses_a_spanish_path

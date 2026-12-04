@@ -21,6 +21,6 @@ Rails.application.config.middleware.use OmniAuth::Builder do
 end
 
 OmniAuth.config.on_failure = ->(env) do
-  path = Rails.application.routes.url_helpers.new_session_path(error: env["omniauth.error.type"])
+  path = Rails.application.routes.url_helpers.root_path(error: env["omniauth.error.type"])
   [ 302, { "location" => path }, [] ]
 end

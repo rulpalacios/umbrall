@@ -9,7 +9,7 @@ module Admin
     def test_requires_sign_in
       get admin_users_path
 
-      assert_redirected_to new_session_path
+      assert_redirected_to root_path
     end
 
     def test_is_hidden_from_users_who_are_not_admins

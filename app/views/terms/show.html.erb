@@ -1,6 +1,6 @@
 <% content_for :title, "Términos de uso · Umbrall" %>
 
-<%= render "components/site_header" %>
+<%= render "components/site_header", signed_in: authenticated? %>
 
 <%= render layout: "components/text_page", locals: {
       title: "Términos de uso",
