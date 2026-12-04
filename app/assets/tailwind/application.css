@@ -335,3 +335,11 @@
   &::placeholder { color: var(--color-ink-soft); }
   &:focus { outline: none; border-bottom-color: var(--color-accent); }
 }
+
+/* Turbo's progress bar, toned down to the palette. Unlayered on purpose:
+   Turbo injects its own unlayered style, which would beat any @layer rule. */
+.turbo-progress-bar {
+  top: env(safe-area-inset-top);
+  height: 2px;
+  background-color: var(--color-ink-soft);
+}
