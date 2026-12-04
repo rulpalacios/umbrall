@@ -36,4 +36,10 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
     assert_select "a.btn-pill", count: 1
     assert_select "a.btn-pill[href=?]", new_session_path, text: "Empezar ahora"
   end
+
+  def test_paints_the_browser_bars_with_the_hero_color
+    get root_path
+
+    assert_select "html.bg-mist"
+  end
 end

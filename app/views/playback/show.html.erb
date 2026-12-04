@@ -1,4 +1,5 @@
 <% content_for :title, "#{@practice.title} · Umbrall" %>
+<% content_for :page_theme, "mist" %>
 
 <main data-controller="player" data-player-seconds-value="<%= @duration.minutes * 60 %>"
       data-player-cues-value="<%= @script.cues.map(&:to_h).to_json %>" data-player-script-seconds-value="<%= @script.total %>"

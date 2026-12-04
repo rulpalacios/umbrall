@@ -90,6 +90,16 @@ class PlaybackControllerTest < ActionDispatch::IntegrationTest
     cues = JSON.parse(css_select("main").first["data-player-cues-value"])
     assert_equal "Hola.", cues.first["text"]
     assert_equal "Gracias por darte este momento.", cues.last["text"]
-    assert_operator cues.last["at"], :>, 150
+    assert_in_delta 91.79, cues.last["at"], 0.01
+    assert_equal "93.96", css_select("main").first["data-player-script-seconds-value"]
+  end
+
+  def test_paints_the_browser_bars_with_the_page_color
+    sign_in_as users(:raul)
+
+    get playback_path(animo: "cansado", minutos: 5)
+
+    assert_select "html.bg-mist"
+    assert_select "meta[name=theme-color][content=?]", "#EFE9F6"
   end
 end

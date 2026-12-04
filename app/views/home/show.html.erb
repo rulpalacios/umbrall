@@ -1,4 +1,5 @@
 <% content_for :title, "Umbrall · Del ruido a la calma" %>
+<% content_for :page_theme, "mist" %>
 <% content_for :head do %>
   <meta name="description" content="Meditación guiada en cinco minutos. Un espacio seguro para cruzar del ruido a la calma.">
 <% end %>
@@ -20,37 +21,39 @@
     </div>
   </section>
 
-  <section id="como-funciona" aria-labelledby="como-funciona-titulo" class="mx-auto flex max-w-5xl flex-col items-center gap-16 px-6 py-20 sm:py-30 lg:flex-row lg:justify-center lg:gap-24">
-    <h2 id="como-funciona-titulo" class="sr-only">Cómo funciona</h2>
+  <div class="bg-ground">
+    <section id="como-funciona" aria-labelledby="como-funciona-titulo" class="mx-auto flex max-w-5xl flex-col items-center gap-16 px-6 py-20 sm:py-30 lg:flex-row lg:justify-center lg:gap-24">
+      <h2 id="como-funciona-titulo" class="sr-only">Cómo funciona</h2>
 
-    <div role="img" aria-label="Vista de la app: eliges cómo llegas" class="h-155 w-75 shrink-0 rounded-device bg-surface p-2.5 shadow-device ring-1 ring-line">
-      <div class="flex size-full flex-col gap-7 rounded-device-screen bg-ground px-6 pt-18 pb-6 text-left">
-        <div class="orb size-10"></div>
-        <p class="text-word font-normal">Estás aquí.<br>Eso ya es suficiente.</p>
-        <ul class="flex flex-col gap-3.5 text-body font-light">
-          <li>Inquieto, con algo de ansiedad</li>
-          <li>Con la mente muy llena</li>
-          <li>Cansado</li>
-          <li>Un poco triste</li>
-          <li>En calma</li>
-          <li class="text-ink-soft italic">No sé muy bien</li>
-        </ul>
+      <div role="img" aria-label="Vista de la app: eliges cómo llegas" class="h-155 w-75 shrink-0 rounded-device bg-surface p-2.5 shadow-device ring-1 ring-line">
+        <div class="flex size-full flex-col gap-7 rounded-device-screen bg-ground px-6 pt-18 pb-6 text-left">
+          <div class="orb size-10"></div>
+          <p class="text-word font-normal">Estás aquí.<br>Eso ya es suficiente.</p>
+          <ul class="flex flex-col gap-3.5 text-body font-light">
+            <li>Inquieto, con algo de ansiedad</li>
+            <li>Con la mente muy llena</li>
+            <li>Cansado</li>
+            <li>Un poco triste</li>
+            <li>En calma</li>
+            <li class="text-ink-soft italic">No sé muy bien</li>
+          </ul>
+        </div>
       </div>
-    </div>
 
-    <ol class="flex max-w-md flex-col gap-12">
-      <% [
-        [ "Dinos cómo llegas.", "No tiene que ser exacto. «No sé muy bien» también es una respuesta." ],
-        [ "Escucha unos minutos.", "Una voz que te acompaña y una pantalla que respira contigo. Nada más." ],
-        [ "Vuelve a tu día.", "Sin rachas que cumplir ni notificaciones que presionen." ]
-      ].each do |step, detail| %>
-        <li class="flex flex-col gap-2">
-          <span class="text-step"><%= step %></span>
-          <span class="text-body text-ink-soft"><%= detail %></span>
-        </li>
-      <% end %>
-    </ol>
-  </section>
+      <ol class="flex max-w-md flex-col gap-12">
+        <% [
+          [ "Dinos cómo llegas.", "No tiene que ser exacto. «No sé muy bien» también es una respuesta." ],
+          [ "Escucha unos minutos.", "Una voz que te acompaña y una pantalla que respira contigo. Nada más." ],
+          [ "Vuelve a tu día.", "Sin rachas que cumplir ni notificaciones que presionen." ]
+        ].each do |step, detail| %>
+          <li class="flex flex-col gap-2">
+            <span class="text-step"><%= step %></span>
+            <span class="text-body text-ink-soft"><%= detail %></span>
+          </li>
+        <% end %>
+      </ol>
+    </section>
+  </div>
 </main>
 
 <%= render "components/site_footer" %>

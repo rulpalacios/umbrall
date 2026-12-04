@@ -78,4 +78,10 @@ class SessionsControllerTest < ActionDispatch::IntegrationTest
 
     assert_redirected_to new_session_path(error: "access_denied")
   end
+
+  def test_new_paints_the_browser_bars_with_the_page_color
+    get new_session_path
+
+    assert_select "html.bg-mist"
+  end
 end

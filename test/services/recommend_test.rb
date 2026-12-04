@@ -61,4 +61,16 @@ class RecommendTest < ActiveSupport::TestCase
   def test_practices_without_a_recording_have_no_script
     assert_nil Recommend.call(mood: Mood.find("inquieto")).main.script(Duration.find("5"))
   end
+
+  def test_resting_when_tired_knows_the_real_timings_of_each_recording
+    practice = Recommend.call(mood: Mood.find("cansado")).main
+
+    assert_in_delta 93.96, practice.timings(Duration.find("3")).duration, 0.01
+    assert_in_delta 140.28, practice.timings(Duration.find("5")).duration, 0.01
+    assert_in_delta 249.73, practice.timings(Duration.find("10")).duration, 0.01
+  end
+
+  def test_practices_without_a_recording_have_no_timings
+    assert_nil Recommend.call(mood: Mood.find("inquieto")).main.timings(Duration.find("5"))
+  end
 end

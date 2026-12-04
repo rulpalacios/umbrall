@@ -41,4 +41,29 @@ class ScriptCuesTest < ActiveSupport::TestCase
     assert_empty result.cues
     assert_equal 0, result.total
   end
+
+  def test_with_real_timings_each_fragment_starts_where_the_recording_says
+    timings = AudioTimings.new(duration: 20.0, segments: [ [ 0.0, 4.0 ], [ 6.0, 18.0 ] ])
+
+    result = ScriptCues.call("Hola. [pausa 9 s] Respira despacio. Suelta el aire.", timings:)
+
+    assert_equal [ 0.0, 6.0 ], [ result.cues[0].at, result.cues[1].at ]
+    assert_equal 20.0, result.total
+  end
+
+  def test_with_real_timings_sentences_share_their_fragment_by_words
+    timings = AudioTimings.new(duration: 20.0, segments: [ [ 0.0, 4.0 ], [ 6.0, 18.0 ] ])
+
+    result = ScriptCues.call("Hola. [pausa 9 s] Respira despacio. Suelta el aire.", timings:)
+
+    assert_in_delta 6.0 + 12.0 * 2 / 5, result.cues[2].at, 0.01
+  end
+
+  def test_timings_that_do_not_match_the_script_are_ignored
+    timings = AudioTimings.new(duration: 20.0, segments: [ [ 0.0, 20.0 ] ])
+
+    result = ScriptCues.call("Inhala. [pausa 4 s] Exhala.", timings:)
+
+    assert_in_delta 60.0 / 110 + 4, result.cues.second.at, 0.01
+  end
 end

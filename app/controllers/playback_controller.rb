@@ -6,6 +6,6 @@ class PlaybackController < ApplicationController
 
     return redirect_to now_path(animo: params[:animo], minutos: params[:minutos]) unless @practice&.playable?
 
-    @script = ScriptCues.call(@practice.script(@duration))
+    @script = ScriptCues.call(@practice.script(@duration), timings: @practice.timings(@duration))
   end
 end

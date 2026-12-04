@@ -94,4 +94,13 @@ class NowControllerTest < ActionDispatch::IntegrationTest
     assert_select ".card", text: /Soltar la tensión/
     assert_select "a.card", count: 0
   end
+
+  def test_uses_the_ground_color_for_the_browser_bars
+    sign_in_as users(:raul)
+
+    get now_path
+
+    assert_select "html.bg-ground"
+    assert_select "meta[name=theme-color][content=?]", "#F6F4F1"
+  end
 end

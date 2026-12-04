@@ -13,6 +13,14 @@ class Recommend
       Rails.root.join("app/content/scripts", format(script_file, minutes: duration.minutes)).read if script_file
     end
 
+    # Where the voice really speaks in the recording, saved next to the script.
+    def timings(duration)
+      return unless script_file
+
+      path = Rails.root.join("app/content/scripts", format(script_file, minutes: duration.minutes).sub(/\.txt\z/, ".timings.json"))
+      AudioTimings.from_json(path.read) if path.exist?
+    end
+
     def audio_url(duration)
       return unless playable?
 
