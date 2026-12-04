@@ -1,11 +1,11 @@
 <%# locals: (**options) -%>
 <%= tag.div aria: { hidden: true },
-      class: class_names("absolute -inset-1/5 -z-10 animate-breath blur-3xl motion-reduce:animate-none", options.delete(:class)),
+      class: class_names("absolute -inset-1/5 -z-10 animate-breath motion-reduce:animate-none", options.delete(:class)),
       **options do %>
-  <div class="absolute top-0 left-[35%] h-[55%] w-[60%] rounded-full bg-radial from-orb-lilac/60 to-transparent to-70% animate-drift-a motion-reduce:animate-none"></div>
-  <div class="absolute top-[30%] left-0 h-1/2 w-[55%] rounded-full bg-radial from-orb-rose/60 to-transparent to-70% animate-drift-b motion-reduce:animate-none"></div>
-  <div class="absolute top-1/2 left-[45%] h-[55%] w-[60%] rounded-full bg-radial from-orb-sky/80 to-transparent to-70% animate-drift-c motion-reduce:animate-none"></div>
-  <div class="absolute top-[70%] left-[10%] h-2/5 w-[45%] rounded-full bg-radial from-orb-peach/70 to-transparent to-70% animate-drift-a motion-reduce:animate-none"></div>
+  <div class="absolute top-0 left-[35%] h-[55%] w-[60%] rounded-full bg-radial-[closest-side] from-orb-lilac/60 to-transparent animate-drift-a motion-reduce:animate-none"></div>
+  <div class="absolute top-[30%] left-0 h-1/2 w-[55%] rounded-full bg-radial-[closest-side] from-orb-rose/60 to-transparent animate-drift-b motion-reduce:animate-none"></div>
+  <div class="absolute top-1/2 left-[45%] h-[55%] w-[60%] rounded-full bg-radial-[closest-side] from-orb-sky/80 to-transparent animate-drift-c motion-reduce:animate-none"></div>
+  <div class="absolute top-[70%] left-[10%] h-2/5 w-[45%] rounded-full bg-radial-[closest-side] from-orb-peach/70 to-transparent animate-drift-a motion-reduce:animate-none"></div>
 <% end %>
 <svg aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 size-full opacity-30 mix-blend-overlay">
   <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
