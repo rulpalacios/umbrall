@@ -6,15 +6,15 @@
 
 <%= render "components/site_header", signed_in: authenticated?, class: "absolute inset-x-0 top-0 z-10" %>
 
-<main class="flex-1">
+<main class="flex-1" data-controller="reveal">
   <section class="relative isolate flex min-h-[min(100dvh,56rem)] flex-col items-center justify-center overflow-hidden bg-mist px-6 pt-32 pb-24 text-center">
     <%= render "components/breathing_bg" %>
 
     <div class="flex max-w-xl flex-col items-center gap-7">
-      <p class="text-body text-ink-mid">Meditación guiada en cinco minutos</p>
-      <h1 class="text-hero font-normal">Del ruido<br>a la calma.</h1>
-      <p class="text-body text-ink-mid sm:text-lead">Antes de la reunión, de la entrevista o en medio del tráfico. Un espacio seguro para cruzar, en unos minutos, hacia tu calma.</p>
-      <div class="mt-2 flex flex-col items-center gap-3.5">
+      <p class="reveal text-body text-ink-mid" data-reveal-target="item">Meditación guiada en cinco minutos</p>
+      <h1 class="reveal text-hero font-normal" data-reveal-target="item">Del ruido<br>a la calma.</h1>
+      <p class="reveal text-body text-ink-mid sm:text-lead" data-reveal-target="item">Antes de la reunión, de la entrevista o en medio del tráfico. Un espacio seguro para cruzar, en unos minutos, hacia tu calma.</p>
+      <div class="reveal mt-2 flex flex-col items-center gap-3.5" data-reveal-target="item">
         <% if params[:error].present? %>
           <p role="alert" class="rounded-input bg-surface/70 px-4 py-3 text-secondary text-ink">No pudimos completar el inicio de sesión. Intenta de nuevo.</p>
         <% end %>
@@ -42,7 +42,7 @@
     <section id="como-funciona" aria-labelledby="como-funciona-titulo" class="mx-auto flex max-w-5xl flex-col items-center gap-16 px-6 py-20 sm:py-30 lg:flex-row lg:justify-center lg:gap-24">
       <h2 id="como-funciona-titulo" class="sr-only">Cómo funciona</h2>
 
-      <div role="img" aria-label="Vista de la app: eliges cómo llegas" class="h-155 w-75 shrink-0 rounded-device bg-surface p-2.5 shadow-device ring-1 ring-line">
+      <div role="img" aria-label="Vista de la app: eliges cómo llegas" data-reveal-target="item" class="reveal h-155 w-75 shrink-0 rounded-device bg-surface p-2.5 shadow-device ring-1 ring-line">
         <div class="flex size-full flex-col gap-7 rounded-device-screen bg-ground px-6 pt-18 pb-6 text-left">
           <div class="orb size-10"></div>
           <p class="text-word font-normal">Estás aquí.<br>Eso ya es suficiente.</p>
@@ -63,7 +63,7 @@
           [ "Escucha unos minutos.", "Una voz que te acompaña y una pantalla que respira contigo. Nada más." ],
           [ "Vuelve a tu día.", "Sin rachas que cumplir ni notificaciones que presionen." ]
         ].each do |step, detail| %>
-          <li class="flex flex-col gap-2">
+          <li class="reveal flex flex-col gap-2" data-reveal-target="item">
             <span class="text-step"><%= step %></span>
             <span class="text-body text-ink-soft"><%= detail %></span>
           </li>

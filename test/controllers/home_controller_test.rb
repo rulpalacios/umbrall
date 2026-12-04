@@ -77,4 +77,13 @@ class HomeControllerTest < ActionDispatch::IntegrationTest
 
     assert_select "html.bg-mist"
   end
+
+  def test_texts_appear_as_they_come_into_view
+    get root_path
+
+    assert_select "[data-controller~=reveal]" do
+      assert_select "h1.reveal[data-reveal-target=item]"
+      assert_select "#como-funciona li.reveal[data-reveal-target=item]", 3
+    end
+  end
 end
