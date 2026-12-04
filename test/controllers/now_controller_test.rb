@@ -77,4 +77,21 @@ class NowControllerTest < ActionDispatch::IntegrationTest
 
     assert_select "h1", "¿Cuánto tiempo quieres regalarte?"
   end
+
+  def test_a_playable_practice_links_to_the_player
+    sign_in_as users(:raul)
+
+    get now_path(animo: "cansado", minutos: 5)
+
+    assert_select "a.card[href=?]", playback_path(animo: "cansado", minutos: 5), text: /Descanso consciente/
+  end
+
+  def test_a_practice_without_a_recording_is_not_a_link
+    sign_in_as users(:raul)
+
+    get now_path(animo: "inquieto", minutos: 5)
+
+    assert_select ".card", text: /Soltar la tensión/
+    assert_select "a.card", count: 0
+  end
 end

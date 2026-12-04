@@ -16,6 +16,9 @@ module Umbrall
     # Common ones are `templates`, `generators`, or `middleware`, for example.
     config.autoload_lib(ignore: %w[assets middleware tasks])
 
+    # Public base URL of the bucket that holds the session recordings (Tigris).
+    config.x.audio_base_url = ENV["AUDIO_BASE_URL"]
+
     # Configuration for the application, engines, and railties goes here.
     #
     # These settings can be overridden in specific environments using the files

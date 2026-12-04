@@ -21,4 +21,44 @@ class RecommendTest < ActiveSupport::TestCase
   def test_requires_a_mood
     assert_raises(ArgumentError) { Recommend.call(mood: nil) }
   end
+
+  def test_resting_when_tired_has_a_recording_for_each_length
+    practice = Recommend.call(mood: Mood.find("cansado")).main
+
+    assert practice.playable?
+    assert_equal "Tired/3min/Cansado - 3.mp3", practice.audio_path(Duration.find("3"))
+    assert_equal "Tired/5min/Cansado - 5.mp3", practice.audio_path(Duration.find("5"))
+    assert_equal "Tired/10min/Cansado - 10.mp3", practice.audio_path(Duration.find("10"))
+  end
+
+  def test_audio_url_escapes_spaces_in_the_file_name
+    practice = Recommend.call(mood: Mood.find("cansado")).main
+
+    assert_equal "https://audio.example.test/Tired/5min/Cansado%20-%205.mp3", practice.audio_url(Duration.find("5"))
+  end
+
+  def test_practices_without_a_recording_are_not_playable
+    result = Recommend.call(mood: Mood.find("inquieto"))
+
+    refute result.main.playable?
+    assert_nil result.main.audio_url(Duration.find("5"))
+  end
+
+  def test_alternatives_have_no_recording_yet
+    result = Recommend.call(mood: Mood.find("cansado"))
+
+    refute result.alternatives.any?(&:playable?)
+  end
+
+  def test_resting_when_tired_has_a_script_for_each_length
+    practice = Recommend.call(mood: Mood.find("cansado")).main
+
+    assert_match(/\AHola\. Este es un momento para descansar/, practice.script(Duration.find("3")))
+    assert_match(/\AHola\. Estás cansado, y está bien\./, practice.script(Duration.find("5")))
+    assert_match(/\AHola\. Llegaste cansado/, practice.script(Duration.find("10")))
+  end
+
+  def test_practices_without_a_recording_have_no_script
+    assert_nil Recommend.call(mood: Mood.find("inquieto")).main.script(Duration.find("5"))
+  end
 end

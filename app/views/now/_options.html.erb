@@ -7,13 +7,18 @@
     <h1 class="text-prompt">Esto podría acompañarte</h1>
   </div>
 
-  <div class="card">
+  <% main = capture do %>
     <div aria-hidden="true" class="orb size-16 shrink-0"></div>
     <div class="flex min-w-0 flex-col gap-1">
       <p class="text-lead font-medium"><%= recommendation.main.title %></p>
       <p class="text-secondary text-ink-soft"><%= recommendation.main.description %></p>
     </div>
-  </div>
+  <% end %>
+  <% if recommendation.main.playable? %>
+    <%= link_to main, playback_path(animo: mood.key, minutos: duration.minutes), class: "card text-ink transition-shadow hover:shadow-device" %>
+  <% else %>
+    <div class="card"><%= main %></div>
+  <% end %>
 
   <div class="flex flex-col gap-1">
     <p class="mb-1 text-secondary text-ink-soft">O si prefieres</p>

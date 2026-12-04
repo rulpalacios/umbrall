@@ -121,6 +121,7 @@
   --ease-calm: cubic-bezier(0.45, 0, 0.55, 1);
   --animate-breath: breath 4s var(--ease-calm) infinite alternate;
   --animate-swirl: swirl 24s linear infinite;
+  --animate-line: line 1.2s var(--ease-calm) both;
   --animate-drift-a: drift-a 16s ease-in-out infinite;
   --animate-drift-b: drift-b 20s ease-in-out infinite;
   --animate-drift-c: drift-c 18s ease-in-out infinite;
@@ -131,6 +132,9 @@
   }
   @keyframes swirl {
     to { rotate: 360deg; }
+  }
+  @keyframes line {
+    from { opacity: 0; translate: 0 6px; }
   }
   @keyframes drift-a {
     0%, 100% { translate: -8% -6%; }
@@ -197,6 +201,13 @@
   aspect-ratio: 2 / 3;
   border-radius: 9999px 9999px 0 0;
   background: linear-gradient(180deg, #F3D6F5 0%, var(--color-orb-lilac) 55%, var(--color-orb-violet) 100%);
+}
+
+/* Freezes an animated layer and its children (the player's background while paused). */
+@utility still {
+  animation-play-state: paused;
+
+  & * { animation-play-state: paused; }
 }
 
 /* Primary button: one per screen. */

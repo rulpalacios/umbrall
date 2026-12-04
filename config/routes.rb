@@ -25,4 +25,5 @@ Rails.application.routes.draw do
   match "auth/:provider/callback", to: "sessions#create", via: :get, constraints: { provider: /apple|google_oauth2/ }
 
   resource :now, only: :show, path: "ahora", controller: "now"
+  resource :playback, only: :show, path: "escuchar", controller: "playback"
 end

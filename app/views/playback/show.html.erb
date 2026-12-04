@@ -1,0 +1,54 @@
+<% content_for :title, "#{@practice.title} · Umbrall" %>
+
+<main data-controller="player" data-player-seconds-value="<%= @duration.minutes * 60 %>"
+      data-player-cues-value="<%= @script.cues.map(&:to_h).to_json %>" data-player-script-seconds-value="<%= @script.total %>"
+      class="relative isolate flex min-h-dvh flex-1 flex-col overflow-hidden bg-mist px-8 pt-15 pb-12">
+  <%= render "components/breathing_bg", class: "still", data: { player_target: "background" } %>
+
+  <audio src="<%= @practice.audio_url(@duration) %>" preload="metadata" data-player-target="audio"
+         data-action="timeupdate->player#progress ended->player#finish error->player#fail"></audio>
+
+  <div class="mx-auto flex w-full max-w-md flex-1 flex-col">
+    <div class="grid min-h-11 grid-cols-[1fr_auto_1fr] items-center gap-4">
+      <%= link_to "Salir", now_path(animo: @mood.key, minutos: @duration.minutes),
+            class: "inline-flex min-h-11 items-center justify-self-start text-secondary text-ink-mid hover:text-ink" %>
+      <p class="text-center text-secondary text-ink-mid"><%= @practice.title %></p>
+    </div>
+
+    <button type="button" aria-label="Empezar" data-player-target="button" data-action="player#toggle"
+            class="-mx-8 flex flex-1 flex-col items-center justify-center gap-5 text-center">
+      <span data-player-target="waiting" class="flex flex-col items-center gap-4">
+        <span class="max-w-75 text-prompt">Ponte cómodo.<br>Cuando quieras, toca.</span>
+        <span class="text-secondary text-ink-mid"><%= @duration.minutes %> minutos · con voz guiada</span>
+      </span>
+      <span data-player-target="playing" hidden class="flex min-h-40 items-center">
+        <span data-player-target="line" class="max-w-75 text-prompt font-light motion-reduce:animate-none">Solo escucha.</span>
+      </span>
+      <span data-player-target="paused" hidden class="flex flex-col items-center gap-3">
+        <span class="text-prompt">En pausa</span>
+        <span class="text-secondary text-ink-mid">Toca para seguir</span>
+      </span>
+      <span data-player-target="finished" hidden class="flex flex-col items-center gap-3">
+        <span class="text-prompt">Listo.</span>
+        <span class="text-secondary text-ink-mid">Gracias por darte este momento.</span>
+      </span>
+      <span data-player-target="failed" hidden role="alert" class="flex flex-col items-center gap-3">
+        <span class="max-w-75 text-prompt">No pudimos cargar el audio.</span>
+        <span class="max-w-75 text-secondary text-ink-mid">Revisa tu conexión y toca para intentar de nuevo.</span>
+      </span>
+    </button>
+
+    <div class="flex flex-col gap-3.5">
+      <div role="progressbar" aria-label="Progreso de la sesión" aria-valuemin="0"
+           aria-valuemax="<%= @duration.minutes * 60 %>" aria-valuenow="0" data-player-target="progressbar"
+           class="h-0.5 overflow-hidden rounded-full bg-ink/12">
+        <div data-player-target="bar" class="h-full w-0 bg-ink transition-[width] duration-1000 ease-linear motion-reduce:transition-none"></div>
+      </div>
+      <div class="flex min-h-11 items-center justify-between">
+        <p data-player-target="remaining" aria-live="polite" class="text-secondary text-ink-mid tabular-nums"></p>
+        <%= link_to "Terminar aquí", now_path(animo: @mood.key, minutos: @duration.minutes), hidden: true,
+              data: { player_target: "end" }, class: "inline-flex min-h-11 items-center text-secondary text-ink" %>
+      </div>
+    </div>
+  </div>
+</main>
