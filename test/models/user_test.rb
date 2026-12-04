@@ -20,4 +20,8 @@ class UserTest < ActiveSupport::TestCase
       user.destroy
     end
   end
+
+  def test_is_not_an_admin_by_default
+    refute User.new.admin?
+  end
 end

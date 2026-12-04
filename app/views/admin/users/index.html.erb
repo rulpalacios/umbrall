@@ -1,0 +1,20 @@
+<% content_for :title, "Usuarios · Umbrall" %>
+
+<main class="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-8 px-6 pt-16 pb-24">
+  <div class="flex flex-col gap-2">
+    <h1 class="text-title">Usuarios</h1>
+    <p class="text-secondary text-ink-soft">
+      <%= @users.size %> <%= @users.size == 1 ? "usuario registrado" : "usuarios registrados" %>
+    </p>
+  </div>
+
+  <ul class="flex flex-col divide-y divide-line border-y border-line">
+    <% @users.each do |user| %>
+      <li class="flex flex-col gap-0.5 py-4 sm:flex-row sm:items-baseline sm:gap-4">
+        <span data-name class="text-body font-medium sm:flex-1"><%= user.name.presence || "Sin nombre" %></span>
+        <span class="break-all text-secondary text-ink-soft sm:flex-1"><%= user.email.presence || "Sin correo" %></span>
+        <span class="text-note text-ink-soft tabular-nums"><%= registered_on(user.created_at) %></span>
+      </li>
+    <% end %>
+  </ul>
+</main>

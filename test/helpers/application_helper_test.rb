@@ -22,4 +22,12 @@ class ApplicationHelperTest < ActionView::TestCase
 
     assert_raises(KeyError) { page_background_class }
   end
+
+  def test_registered_on_shows_a_short_spanish_date
+    assert_equal "4 dic 2026", registered_on(Time.zone.parse("2026-12-04 09:15"))
+  end
+
+  def test_registered_on_uses_mexico_city_time
+    assert_equal "3 dic 2026", registered_on(Time.utc(2026, 12, 4, 3, 0))
+  end
 end

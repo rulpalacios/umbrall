@@ -19,6 +19,7 @@ class NowControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select "title", "Ahora · Umbrall"
     assert_select "h1", text: /Estás aquí\./
+    assert_select "p", text: "¿Cómo te sientes? No tiene que ser exacto."
     assert_select "[role=list] a", 6
     assert_select "a[href=?]", now_path(animo: "cansado"), text: "Cansado"
   end

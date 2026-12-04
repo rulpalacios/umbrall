@@ -26,4 +26,8 @@ Rails.application.routes.draw do
 
   resource :now, only: :show, path: "ahora", controller: "now"
   resource :playback, only: :show, path: "escuchar", controller: "playback"
+
+  namespace :admin do
+    resources :users, only: :index, path: "usuarios"
+  end
 end

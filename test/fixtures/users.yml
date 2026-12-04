@@ -1,7 +1,10 @@
 raul:
   name: Raúl Palacios
   email: raul@example.com
+  admin: true
+  created_at: 2026-12-03 18:30:00 -0600
 
 brenda:
   name: Brenda
   email: brenda@example.com
+  created_at: 2026-12-04 09:15:00 -0600

@@ -6,6 +6,14 @@ module ApplicationHelper
     "mist" => { background: "bg-mist", color: "#EFE9F6" }
   }.freeze
 
+  MONTHS = %w[ene feb mar abr may jun jul ago sep oct nov dic].freeze
+
+  # "4 dic 2026", in the app's time zone.
+  def registered_on(time)
+    local = time.in_time_zone
+    "#{local.day} #{MONTHS[local.month - 1]} #{local.year}"
+  end
+
   def contact_email
     "palacios.raul02@gmail.com"
   end

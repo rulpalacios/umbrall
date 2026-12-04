@@ -22,6 +22,9 @@ gem "omniauth", "~> 2.1"
 gem "omniauth-rails_csrf_protection"
 gem "omniauth-google-oauth2"
 gem "omniauth-apple"
+
+# Authorization policies [https://github.com/varvet/pundit]
+gem "pundit"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
